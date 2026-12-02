@@ -10,6 +10,7 @@ import { useFinePointer, useGoToSection, useNow, usePrefersReducedMotion } from 
 import { useContent, useHours } from '../services/siteData'
 import { getOpenStatus } from '../lib/hours'
 import { introState } from '../lib/introState'
+import { IllustrativeTag, Photo } from '../components/ui/Photo'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -42,6 +43,14 @@ export function Hero() {
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         tl.to(title.current, { '--hx': '18%', '--hy': '30%', duration: 5, ease: 'sine.inOut', repeat: -1, yoyo: true })
       }
+
+      // foto: aproximação lenta na entrada + parallax
+      gsap.fromTo('[data-hero="photo"]', { scale: 1.12 }, { scale: 1, duration: 2.8, ease: 'power2.out', delay: Math.max(0, delay - 0.4) })
+      gsap.to('[data-hero="photo"]', {
+        yPercent: 12,
+        ease: 'none',
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+      })
 
       // parallax suave
       gsap.to('[data-hero="title-wrap"]', {
@@ -85,11 +94,22 @@ export function Hero() {
     >
       {/* Foto oficial (quando disponível), tratada em monocromia com luz vermelha */}
       {media.hero.src && (
-        <div aria-hidden className="absolute inset-0 -z-20">
-          <img src={media.hero.src} alt="" className="size-full object-cover opacity-55 grayscale" fetchPriority="high" />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
-          <div className="absolute inset-0 bg-ember mix-blend-multiply opacity-40" />
-        </div>
+        <>
+          <div aria-hidden data-hero="photo" className="absolute inset-0 -z-20 overflow-hidden">
+            <Photo
+              photo={{ ...media.hero, alt: '' }}
+              priority
+              widths={[800, 1280, 1920, 2560]}
+              className="absolute inset-0 size-full object-cover grayscale contrast-[1.15] brightness-[0.6]"
+            />
+            {/* duotone: tom vermelho da marca sobre a foto em preto e branco */}
+            <div className="absolute inset-0 bg-ember/40 mix-blend-color" />
+            <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/10 max-md:bg-ink/60 max-md:bg-none" />
+            <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/80 to-transparent" />
+          </div>
+          {media.hero.illustrative && <IllustrativeTag className="absolute right-4 top-[84px] z-10 md:right-8" />}
+        </>
       )}
 
       {/* Forja: luz incandescente que "respira" no canto */}

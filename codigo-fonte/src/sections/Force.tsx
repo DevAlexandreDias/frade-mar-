@@ -91,7 +91,7 @@ export function Force() {
   const show3D = use3D && !reduce
 
   return (
-    <section ref={root} id="forca" aria-labelledby="forca-title" className="relative h-[300vh] bg-ink md:h-[340vh]">
+    <section ref={root} id="forca" aria-labelledby="forca-title" className="relative h-[240vh] bg-ink md:h-[320vh]">
       <div
         ref={stage}
         className="sticky top-0 h-[100svh] overflow-hidden"

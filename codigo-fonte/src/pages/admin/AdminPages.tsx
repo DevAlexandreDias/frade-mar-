@@ -283,11 +283,8 @@ function LeadCard({ lead }: { lead: Lead }) {
 }
 
 /* ============================ MATRÍCULAS E AULAS ============================ */
-export function AdminEnrollments() {
-  const leads = useLeads()
-  const enroll = leads.filter((l) => l.source === 'matricula')
-  const trials = leads.filter((l) => l.source === 'aula-experimental')
-  const Table = ({ rows, empty }: { rows: Lead[]; empty: string }) =>
+function LeadTable({ rows, empty }: { rows: Lead[]; empty: string }) {
+  return (
     rows.length ? (
       <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] text-left text-sm">
@@ -317,15 +314,22 @@ export function AdminEnrollments() {
     ) : (
       <p className="py-6 text-metal">{empty}</p>
     )
+  )
+}
+
+export function AdminEnrollments() {
+  const leads = useLeads()
+  const enroll = leads.filter((l) => l.source === 'matricula')
+  const trials = leads.filter((l) => l.source === 'aula-experimental')
   return (
     <div>
       <PageTitle title="Matrículas e aulas" lead="Solicitações vindas do site. Faça uma matrícula ou agende uma aula pelo site e ela aparece aqui." />
       <div className="grid gap-4">
         <ChartCard title="Matrículas solicitadas" action={<Button to="/matricula" size="sm" variant="ghost"><ExternalLink size={15} aria-hidden /> Testar no site</Button>}>
-          <Table rows={enroll} empty="Nenhuma matrícula iniciada ainda." />
+          <LeadTable rows={enroll} empty="Nenhuma matrícula iniciada ainda." />
         </ChartCard>
         <ChartCard title="Aulas experimentais" action={<Button to="/" state={{ scrollTo: 'aula-experimental' }} size="sm" variant="ghost"><ExternalLink size={15} aria-hidden /> Testar no site</Button>}>
-          <Table rows={trials} empty="Nenhum agendamento ainda." />
+          <LeadTable rows={trials} empty="Nenhum agendamento ainda." />
         </ChartCard>
       </div>
     </div>

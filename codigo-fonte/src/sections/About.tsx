@@ -8,6 +8,7 @@ import { media } from '../config/academy'
 import { useContent, useHours } from '../services/siteData'
 import { hourLabel } from '../lib/format'
 import { DemoTag } from '../components/ui/primitives'
+import { IllustrativeTag, Photo } from '../components/ui/Photo'
 import { usePrefersReducedMotion } from '../hooks'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -102,10 +103,12 @@ export function About() {
 function Gallery() {
   const track = useRef<HTMLUListElement>(null)
   const [open, setOpen] = useState<number | null>(null)
+  const [failed, setFailed] = useState<Record<string, boolean>>({})
   const [canPrev, setCanPrev] = useState(false)
   const [canNext, setCanNext] = useState(true)
   const items = media.gallery
-  const hasOfficial = items.some((g) => g.src)
+  const hasOfficial = items.some((g) => g.src && !g.illustrative)
+  const hasIllustrative = items.some((g) => g.src && g.illustrative)
 
   const update = () => {
     const t = track.current
@@ -132,7 +135,9 @@ function Gallery() {
           <p className="mt-3 max-w-[52ch] text-metal">
             {hasOfficial
               ? 'Equipamentos, ambientes e espaços de treino da ProFire.'
-              : 'Espaço preparado para as fotos e vídeos oficiais da ProFire. Assim que as imagens autorizadas forem enviadas, elas aparecem aqui automaticamente.'}
+              : hasIllustrative
+                ? 'Imagens ilustrativas de banco de imagens, prontas para dar lugar às fotos e vídeos oficiais da ProFire.'
+                : 'Espaço preparado para as fotos e vídeos oficiais da ProFire. Assim que as imagens autorizadas forem enviadas, elas aparecem aqui automaticamente.'}
           </p>
         </div>
         <div className="flex gap-2">
@@ -171,13 +176,22 @@ function Gallery() {
               type="button"
               onClick={() => !dragState.current?.moved && setOpen(i)}
               className={`group relative block aspect-[4/5] w-full overflow-hidden rounded-[2px] text-left ${TEXTURES[i] ?? ''}`}
-              style={{ background: g.src ? undefined : TEXTURE_BG[i] }}
+              style={{ background: TEXTURE_BG[i] }}
               aria-label={`Ampliar: ${g.category}`}
             >
-              {g.src ? (
-                <img src={g.src} alt={g.alt} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              ) : (
-                <Placeholder category={g.category} video={g.video} />
+              <Photo
+                photo={g}
+                sizes="(min-width: 1024px) 38vw, (min-width: 768px) 46vw, 82vw"
+                widths={[480, 800, 1200]}
+                className="absolute inset-0 size-full object-cover grayscale-[40%] transition-[transform,filter,opacity] duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                fallback={<Placeholder category={g.category} video={g.video} />}
+                onFail={() => setFailed((f) => ({ ...f, [g.id]: true }))}
+              />
+              {g.src && !failed[g.id] && (
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent p-4 pt-20">
+                  <span className="display text-[clamp(1.6rem,2.6vw,2.4rem)] text-bone">{g.category}</span>
+                  {g.illustrative && <IllustrativeTag />}
+                </span>
               )}
               <span className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-ink/60 text-bone opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 <Expand size={16} aria-hidden />
@@ -273,11 +287,18 @@ function Lightbox({ index, onClose, onNav }: { index: number | null; onClose: ()
           <motion.div
             layoutId={`gal-${g.id}`}
             className={`relative aspect-[4/5] max-h-[82vh] w-full max-w-[min(90vw,62vh)] overflow-hidden rounded-[2px] ${TEXTURES[index] ?? ''}`}
-            style={{ background: g.src ? undefined : TEXTURE_BG[index] }}
+            style={{ background: TEXTURE_BG[index] }}
             onClick={(e) => e.stopPropagation()}
           >
-            {g.src ? <img src={g.src} alt={g.alt} className="size-full object-cover" /> : <Placeholder category={g.category} video={g.video} />}
+            <Photo photo={g} sizes="(min-width: 768px) 62vh, 90vw" widths={[800, 1200, 1800]} className="absolute inset-0 size-full object-cover" fallback={<Placeholder category={g.category} video={g.video} />} />
           </motion.div>
+          {g.src && (
+            <p className="absolute left-4 top-6 flex max-w-[60vw] flex-wrap items-center gap-2 text-sm text-bone/75 md:left-10" onClick={(e) => e.stopPropagation()}>
+              <span className="font-display text-xl font-bold uppercase text-bone">{g.category}</span>
+              {g.illustrative && <IllustrativeTag />}
+              {g.credit && <span className="text-xs text-metal">Foto: {g.credit}</span>}
+            </p>
+          )}
           <button ref={closeRef} type="button" onClick={onClose} aria-label="Fechar galeria" className="absolute right-4 top-4 grid size-12 place-items-center rounded-full bg-carbon text-bone hover:bg-line">
             <X aria-hidden />
           </button>

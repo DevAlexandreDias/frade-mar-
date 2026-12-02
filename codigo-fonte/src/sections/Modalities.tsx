@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, X } from 'lucide-react'
@@ -8,7 +8,8 @@ import type { Goal, Intensity, Period } from '../types'
 import { DemoTag } from '../components/ui/primitives'
 import { IntensityMeter, ModalityIcon } from '../components/ui/ModalityIcon'
 import { cn } from '../lib/format'
-import { usePrefersReducedMotion } from '../hooks'
+import { useFinePointer, usePrefersReducedMotion } from '../hooks'
+import { media, photoUrl } from '../config/academy'
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -30,6 +31,14 @@ export function Modalities() {
   const [list] = useModalities()
   const [params, setParams] = useSearchParams()
   const reduce = usePrefersReducedMotion()
+  const fine = useFinePointer()
+  const listRef = useRef<HTMLUListElement>(null)
+  const [preview, setPreview] = useState<{ slug: string; x: number; y: number } | null>(null)
+  const track = (slug: string) => (e: React.PointerEvent) => {
+    if (!fine || reduce || !listRef.current) return
+    const r = listRef.current.getBoundingClientRect()
+    setPreview({ slug, x: e.clientX - r.left, y: e.clientY - r.top })
+  }
   const goal = params.get('objetivo') as Goal | null
   const intensity = params.get('intensidade') as Intensity | null
   const period = params.get('periodo') as Period | null
@@ -107,7 +116,36 @@ export function Modalities() {
           </div>
         </div>
 
-        <ul className="mt-2">
+        <ul ref={listRef} className="relative mt-2" onPointerLeave={() => setPreview(null)}>
+          {/* prévia da foto seguindo o cursor (somente mouse) */}
+          {fine && !reduce && (
+            <li
+              aria-hidden
+              className="pointer-events-none absolute z-20 hidden aspect-[4/5] w-56 overflow-hidden rounded-[2px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] transition-[opacity,transform] duration-300 ease-out lg:block"
+              style={{
+                left: (preview?.x ?? 0) + 32,
+                top: (preview?.y ?? 0) - 150,
+                opacity: preview ? 1 : 0,
+                transform: `rotate(-3deg) scale(${preview ? 1 : 0.9})`,
+              }}
+            >
+              {list
+                .filter((m) => media.modalities[m.slug]?.src)
+                .map((m) => (
+                  <img
+                    key={m.slug}
+                    src={photoUrl(media.modalities[m.slug].src!, 480)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => (e.currentTarget.style.display = 'none')}
+                    className="absolute inset-0 size-full object-cover transition-opacity duration-300"
+                    style={{ opacity: preview?.slug === m.slug ? 1 : 0 }}
+                  />
+                ))}
+              <span className="absolute inset-0 bg-ember/25 mix-blend-color" />
+            </li>
+          )}
           <AnimatePresence initial={false} mode="popLayout">
             {filtered.map((m) => (
               <motion.li
@@ -118,6 +156,7 @@ export function Modalities() {
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 className="border-b border-line"
+                onPointerMove={track(m.slug)}
               >
                 <Link
                   to={`/modalidades/${m.slug}`}

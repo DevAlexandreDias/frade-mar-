@@ -39,7 +39,7 @@ O build usa `base: './'` e rotas com `#`, então a mesma pasta `dist/` funciona 
 | O quê | Arquivo |
 |---|---|
 | Dados verificados (nome, bairro, WhatsApp, Instagram, fuso, **endereço**) | `src/config/academy.ts` |
-| Fotos, logotipo, vídeos e tour 360° | `public/images/` + objeto `media` em `src/config/academy.ts` |
+| Fotos, logotipo, vídeos e tour 360° | `public/images/` + objeto `media` em `src/config/academy.ts` (hoje com fotos genéricas, marcadas como "Imagem ilustrativa") |
 | Horários, feriados e datas especiais | `src/config/hours.ts` (ou pelo painel) |
 | Textos da página inicial e modo de preço | `src/config/content.ts` (ou pelo painel) |
 | Modalidades (a confirmar) | `src/config/demo/modalities.ts` |
@@ -47,7 +47,17 @@ O build usa `base: './'` e rotas com `#`, então a mesma pasta `dist/` funciona 
 | Equipe, aluno e dados fictícios | `src/config/demo/` |
 | Paleta e tipografia (design system) | `src/index.css` (`@theme`) |
 
-Ao preencher `academy.address`, o mapa do Google é ativado automaticamente. Ao preencher `media.*.src`, as fotos substituem as composições gráficas.
+Ao preencher `academy.address`, o mapa do Google é ativado automaticamente. Para usar as fotos oficiais, troque os `src` do objeto `media` por arquivos em `public/images/` e marque `illustrative: false`. Se alguma foto não carregar, o site volta sozinho para a composição gráfica.
+
+### Créditos das fotos genéricas
+
+Todas de bancos com licença livre para uso comercial (Unsplash License / Pexels License), carregadas direto do CDN de cada banco:
+
+- Hero: Victor Freitas (Unsplash)
+- Galeria: Mohamed Fareed, Eduardo Cano Photo Co., Benjamin Brunner, Cristian Londono, Jonathan Borba, Nathan Dumlao (Unsplash)
+- Modalidades: Unsplash (musculação, acompanhamento), Pexels (funcional), Centre for Ageing Better (dança), Anastase Maragos (Muay Thai), Siora Photography (avaliação física)
+
+Elas não mostram a estrutura da ProFire e devem ser substituídas pelas fotos oficiais antes do lançamento.
 
 ## Arquitetura
 

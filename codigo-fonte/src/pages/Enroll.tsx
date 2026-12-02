@@ -396,6 +396,16 @@ export default function Enroll() {
   )
 }
 
+function Finder({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <rect x={x} y={y} width="7" height="7" fill="#080808" />
+      <rect x={x + 1} y={y + 1} width="5" height="5" fill="#f5f5f5" />
+      <rect x={x + 2} y={y + 2} width="3" height="3" fill="#080808" />
+    </g>
+  )
+}
+
 /** Padrão visual parecido com QR, propositalmente NÃO legível. */
 function FakeQr({ seed }: { seed: string }) {
   const n = 25
@@ -409,13 +419,6 @@ function FakeQr({ seed }: { seed: string }) {
       h = (h * 1103515245 + 12345) >>> 0
       if (h % 100 < 46) cells.push([x, y])
     }
-  const Finder = ({ x, y }: { x: number; y: number }) => (
-    <g>
-      <rect x={x} y={y} width="7" height="7" fill="#080808" />
-      <rect x={x + 1} y={y + 1} width="5" height="5" fill="#f5f5f5" />
-      <rect x={x + 2} y={y + 2} width="3" height="3" fill="#080808" />
-    </g>
-  )
   return (
     <div className="relative shrink-0 rounded-[6px] bg-bone p-3">
       <svg viewBox={`0 0 ${n} ${n}`} className="size-40" shapeRendering="crispEdges" role="img" aria-label="QR Code demonstrativo, sem validade">

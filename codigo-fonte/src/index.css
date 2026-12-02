@@ -135,10 +135,13 @@
 
   .hero-size {
     font-size: clamp(4.2rem, 19.5vw, 9rem);
+    /* no celular o título quebra em 3 linhas: espaço extra para o til de "VERSÃO" não tocar a linha de cima */
+    line-height: 0.98 !important;
   }
   @media (min-width: 768px) {
     .hero-size {
       font-size: var(--text-hero);
+      line-height: 0.86 !important;
     }
   }
 

@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, Check as CheckIcon, MessageCircle } from 'lucide
 import { useModalities } from '../services/siteData'
 import { goalLabels, kindLabels, periodLabels } from '../config/demo/modalities'
 import { weekdayLong } from '../config/hours'
-import { whatsappLink } from '../config/academy'
+import { media, whatsappLink } from '../config/academy'
+import { IllustrativeTag, Photo } from '../components/ui/Photo'
 import { hourLabel } from '../lib/format'
 import { useRouteAnnouncer } from '../hooks'
 import { Button } from '../components/ui/Button'
@@ -56,6 +57,26 @@ export default function ModalityPage() {
             </div>
           </div>
         </header>
+
+        {media.modalities[m.slug]?.src && (
+          <motion.figure
+            initial={{ clipPath: 'inset(0 0 100% 0)' }}
+            animate={{ clipPath: 'inset(0 0 0% 0)' }}
+            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+            className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[2px] bg-carbon sm:aspect-[21/9]"
+          >
+            <Photo
+              photo={media.modalities[m.slug]}
+              sizes="(min-width: 1440px) 1312px, 100vw"
+              widths={[640, 1024, 1600, 2200]}
+              className="absolute inset-0 size-full object-cover grayscale contrast-[1.1]"
+              fallback={<span className="knurl absolute inset-0" />}
+            />
+            <span aria-hidden className="absolute inset-0 mix-blend-color" style={{ background: m.hue, opacity: 0.38 }} />
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
+            {media.modalities[m.slug].illustrative && <IllustrativeTag className="absolute bottom-4 left-4" />}
+          </motion.figure>
+        )}
 
         <div className="mt-14 grid gap-14 lg:grid-cols-3">
           <section aria-labelledby="beneficios">

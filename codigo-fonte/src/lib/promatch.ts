@@ -94,11 +94,15 @@ export function recommend(answers: MatchAnswers, modalities: Modality[], plans: 
       if (goalWeight >= 2) reasons.push(`Combina com o objetivo: ${goalLabels[answers.goal].toLowerCase()}`)
 
       if (answers.style === 'musculacao') {
-        if (m.slug === 'musculacao') (score += 4), reasons.push('É a sua preferência de treino')
-        else if (m.kind === 'coletiva') score -= 3
+        if (m.slug === 'musculacao') {
+          score += 4
+          reasons.push('É a sua preferência de treino')
+        } else if (m.kind === 'coletiva') score -= 3
       } else if (answers.style === 'coletivas') {
-        if (m.kind === 'coletiva') (score += 4), reasons.push('Aula em turma, como você prefere')
-        else if (m.slug === 'musculacao') score -= 1
+        if (m.kind === 'coletiva') {
+          score += 4
+          reasons.push('Aula em turma, como você prefere')
+        } else if (m.slug === 'musculacao') score -= 1
       } else if (m.kind !== 'servico') {
         score += 2
       }
@@ -111,7 +115,10 @@ export function recommend(answers: MatchAnswers, modalities: Modality[], plans: 
       }
 
       if (answers.experience === 'nunca') {
-        if (m.kind === 'servico') (score += 4), reasons.push('Ajuda quem está começando a ter segurança')
+        if (m.kind === 'servico') {
+          score += 4
+          reasons.push('Ajuda quem está começando a ter segurança')
+        }
         if (m.intensity === 'alta') score -= 1
       } else if (answers.experience === 'parado' && m.slug === 'avaliacao-fisica') {
         score += 3

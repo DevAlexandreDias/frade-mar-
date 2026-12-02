@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  * Em produção, estes dados vivem no backend (FastAPI + PostgreSQL); veja src/services/api.
  * Nada sensível é salvo aqui (sem senhas, tokens ou dados de pagamento).
  */
-const PREFIX = 'profire:v1:'
+const PREFIX = 'profire:v2:' // v2: nova estrutura de mídia (limpa dados antigos da demo)
 const EVENT = 'profire:storage'
 
 export function readJSON<T>(key: string, fallback: T): T {
