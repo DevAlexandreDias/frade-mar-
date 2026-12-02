@@ -1,0 +1,201 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/800.css';
+@import '@fontsource/barlow-condensed/800-italic.css';
+@import '@fontsource-variable/manrope/index.css';
+
+/* ============================================================
+   ProFire design system — tokens
+   Paleta do briefing (sujeita à identidade oficial da academia).
+   ============================================================ */
+@theme {
+  --color-ink: #080808;          /* preto profundo — fundo */
+  --color-graphite: #141414;     /* grafite — seções alternadas */
+  --color-carbon: #1c1c1c;       /* superfícies elevadas */
+  --color-line: #2b2b2b;         /* divisores e contornos */
+  --color-ember: #e52222;        /* vermelho energético — marca */
+  --color-ember-deep: #c41c1c;   /* vermelho para fundos com texto branco (AA) */
+  --color-flare: #ff591f;        /* laranja incandescente — destaque e texto pequeno em vermelho */
+  --color-bone: #f5f5f5;         /* branco */
+  --color-metal: #9a9a9a;        /* cinza metálico */
+  --color-ok: #4ade80;
+  --color-warn: #fbbf24;
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0);
+
+  --text-hero: clamp(3.6rem, 13.5vw, 12.5rem);
+  --text-mega: clamp(3rem, 9vw, 8.5rem);
+  --text-title: clamp(2.5rem, 6vw, 5.25rem);
+  --text-col: clamp(2.75rem, 5.6vw, 6rem);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 88px;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-bone);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-flare);
+    outline-offset: 3px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  button, [role='button'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input, select, textarea { font-size: 1rem; }
+  img { max-width: 100%; }
+}
+
+/* ============ Componentes de marca ============ */
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.015em;
+  }
+  .display-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+  }
+
+  /* Tipografia de aço aquecido: a "tocha" segue o cursor (--hx/--hy) */
+  .heat-text {
+    --hx: -30%;
+    --hy: 50%;
+    --hr: 22vmax;
+    background-image:
+      radial-gradient(var(--hr) circle at var(--hx) var(--hy), #fff4e0 0%, #ffc08a 9%, #ff591f 20%, #e52222 34%, rgba(229, 34, 34, 0) 52%),
+      linear-gradient(176deg, #fafafa 0%, #d6d6d6 38%, #8d8d8d 50%, #cfcfcf 62%, #f2f2f2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Textura de aço escovado (SVG turbulence), muito discreta */
+  .brushed {
+    position: relative;
+    isolation: isolate;
+  }
+  .brushed::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.05;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.9' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 600px 600px;
+  }
+
+  /* Recartilhado de barra olímpica (knurling) — padrão de material, usado nos espaços de foto */
+  .knurl {
+    background-color: #111;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 9px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.55) 0 2px, transparent 2px 9px);
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  }
+
+  .hero-size {
+    font-size: clamp(4.2rem, 19.5vw, 9rem);
+  }
+  @media (min-width: 768px) {
+    .hero-size {
+      font-size: var(--text-hero);
+    }
+  }
+
+  .container-x {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--color-bone);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes ember-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(220%); }
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.75; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 1; transform: translate3d(0, -2%, 0) scale(1.06); }
+}
+
+@media print {
+  header, footer, nav, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+}

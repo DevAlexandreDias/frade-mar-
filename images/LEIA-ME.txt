@@ -1,0 +1,7 @@
+Coloque aqui as fotos e vídeos OFICIAIS e AUTORIZADOS da ProFire (WebP ou JPG, até ~300 KB cada).
+Depois informe os caminhos em src/config/academy.ts → objeto `media`:
+  media.logo        → ex.: 'images/logo-profire.svg'
+  media.hero.src    → ex.: 'images/hero.webp' (foto de atleta/academia, horizontal, 2400px)
+  media.gallery[n].src → ex.: 'images/equipamentos-1.webp' (vertical 4:5)
+  media.tour360     → URL de incorporação do tour 360° (Google Street View, Kuula, Matterport)
+Enquanto um campo estiver vazio, o site usa composições gráficas próprias.
